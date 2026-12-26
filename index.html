@@ -912,10 +912,10 @@
   .who{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px 10px}
   .who .cnt{margin-left:0}
   @media (max-width:560px){
-    #cBowler{width:23%;left:49%;top:22%}
-    #cFielder{width:26%;left:0;top:35%}
-    #cKeeper{width:27%;left:5%}
-    #cBatter{width:34%;right:0}
+    #cBowler{width:20%;left:51%;top:20%}
+    #cFielder{width:23%;left:0;top:29%}
+    #cKeeper{width:24%;left:21%}
+    #cBatter{width:33%;right:0}
     .cfig span{font-size:10.5px;padding:1px 6px}
   }
   @media (orientation:landscape) and (max-height:640px){
@@ -926,9 +926,116 @@
     .who{flex-direction:row;text-align:left;padding:6px 10px 6px 6px}
     .who .cnt{margin-left:auto}
   }
+
+  /* ===== Penalty कि Full Football छान्ने ===== */
+  body.fb-penalty .duel{display:none !important}
+  body.fb-full #footballStage,body.fb-full #stars{display:none !important}
+  #modePenalty{background:linear-gradient(180deg,#ffe066,#f5a623);color:#6b3d00;box-shadow:0 6px 0 #c47f02}
+  #modeFull{background:linear-gradient(180deg,#6fce52,#2e9e4f);box-shadow:0 6px 0 #1b6b34}
+  .modebar{flex-wrap:nowrap}
+  .mode-btn{flex:1 1 0;max-width:250px;min-width:0;padding-left:4px;padding-right:4px}
+  @media (max-width:560px){
+    .mode-btn{font-size:19px;min-height:66px;border-radius:20px}
+    .mode-btn small{font-size:12.5px}
+  }
+  .s-mode-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;
+    max-width:560px;margin:0 auto}
+  .game-choice{border:4px solid #fff;cursor:pointer;font-family:inherit;border-radius:28px;
+    padding:14px 8px 12px;min-height:128px;color:#fff;text-align:center;
+    transition:transform .08s ease}
+  .game-choice:active{transform:translateY(4px) scale(.98)}
+  .game-choice .gc-ic{display:block;font-size:46px;line-height:1.1}
+  .game-choice .gc-t{display:block;font-size:clamp(25px,6.6vw,36px);font-weight:800;line-height:1.15}
+  .game-choice .gc-s{display:block;font-size:15px;font-weight:700;opacity:.95;line-height:1.25}
+  #playBtn.game-choice{background:linear-gradient(180deg,#ffe066,#f5a623);color:#6b3d00;
+    box-shadow:0 8px 0 #c47f02,0 18px 34px rgba(0,0,0,.35)}
+  #fullStartBtn{background:linear-gradient(180deg,#6fce52,#2e9e4f);
+    box-shadow:0 8px 0 #1b6b34,0 18px 34px rgba(0,0,0,.35)}
+  #cricketStartBtn{grid-column:1/-1;width:100%;min-height:76px;padding:12px 20px;
+    font-size:clamp(24px,6.6vw,34px)}
+  @media (max-width:560px){
+    .game-choice{min-height:116px;padding:11px 4px 9px;border-radius:24px}
+    .game-choice .gc-ic{font-size:40px}
+    .game-choice .gc-s{font-size:13.5px}
+    #cricketStartBtn{min-height:68px}
+  }
+  @media (orientation:landscape) and (max-height:640px){
+    .s-mode-btns{max-width:640px;gap:10px}
+    .game-choice{min-height:92px;padding:8px 6px}
+    .game-choice .gc-ic{font-size:32px}
+    .game-choice .gc-t{font-size:27px}
+    #cricketStartBtn{min-height:56px;padding:8px 20px;font-size:25px}
+    .mode-btn{font-size:21px}
+  }
+  /* Penalty कार्ड गोलो नहोस्, नाम एकै लाइनमा */
+  #playBtn.game-choice{border-radius:28px;padding:14px 6px 12px;min-height:128px}
+  .game-choice .gc-t{white-space:nowrap;font-size:clamp(23px,6.2vw,33px)}
+  #fullStartBtn .gc-t{font-size:clamp(20px,5.7vw,29px)}
+  /* Penalty + Cricket portrait, Full Football मात्र landscape */
+  body:not(.fb-full) #landscapeBtn,body:not(.fb-full) #rotateHint{display:none !important}
+  .c-hit-zone{bottom:17%}
+  @media (orientation:portrait){
+    body.cricket #cricketGame{display:flex;flex-direction:column}
+    #cricketGame .cricket-score{order:1;margin-bottom:8px;gap:6px}
+    #cricketGame .cricket-score .pill{font-size:15.5px;padding:4px 11px}
+    #cVoiceBtn{font-size:15px;padding:6px 13px;min-height:40px}
+    #cricketGame .c-arena{order:2;aspect-ratio:4/3.3}
+    #cricketGame #hitBtn{order:3;position:sticky;z-index:20;margin-top:10px;
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);
+      min-height:80px}
+    #cricketGame .c-dir{order:4;margin-top:10px}
+    #cricketGame .c-dir button{min-height:66px}
+    #cricketGame .ask{order:5;margin:14px 0 8px}
+    #cricketGame .shooter{order:6}
+    #cricketGame .who{flex-direction:row;align-items:center;text-align:left;
+      min-height:68px;padding:8px 12px 8px 8px;font-size:18px}
+    #cricketGame .who img{width:52px;height:52px}
+    #cricketGame .who>span{white-space:nowrap;font-size:16.5px}
+    #cricketGame .who .cnt{margin-left:auto}
+    #cricketGame .c-history{order:7}
+    #cricketGame .c-how{order:8}
+  }
+
+  /* ===== अन्तिम नियम: Penalty + Cricket portrait मात्र, Full Football मात्र landscape ===== */
+  #portraitHint{display:none;text-align:center;margin:0 0 12px;background:#fff3c9;color:#7a4d00;
+    border-radius:18px;padding:10px 14px;font-size:17px;font-weight:800;line-height:1.35;
+    box-shadow:0 4px 0 rgba(217,164,0,.45)}
+  #portraitHint .ph{display:inline-block;font-size:24px;animation:rotPhone 1.6s ease-in-out infinite}
+  /* Full screen मा portrait भए पनि exit बटन थिच्न मिलोस् */
+  #duelWrap.fs .hud-btns{z-index:40}
+  /* क्रिकेट ब्याटर छान्ने बटनमा नाम नकाटियोस् */
+  #cricketGame .who>span{min-width:0}
+  #cricketGame .who .cnt{flex:none}
+  @media (orientation:portrait){
+    #cricketGame .who{gap:8px}
+    #cricketGame .who>span{font-size:16px}
+    #cricketGame .who img{width:46px;height:46px}
+    #cricketGame .who .cnt{display:none}
+    #cFielder{left:3%}
+    #cFielder span{font-size:10px;padding:1px 6px}
+  }
+  @media (orientation:landscape) and (max-height:640px){
+    /* फोन तेर्सो भए पनि Penalty/Cricket portrait जस्तै एक column मा, बीचमा */
+    body:not(.fb-full) .wrap{max-width:600px}
+    body:not(.fb-full) h1{display:block;font-size:26px}
+    body:not(.fb-full) .sub{display:block}
+    body:not(.fb-full) #portraitHint{display:block}
+    body:not(.fb-full) .stage{display:block}
+    body.cricket #cricketGame{display:flex;flex-direction:column}
+    #footballStage .pitch{height:auto;aspect-ratio:4/3.3;min-height:0}
+    #cricketGame .c-arena{height:auto;aspect-ratio:4/3.3;min-height:0}
+    #cricketGame .cricket-score{order:1}
+    #cricketGame .c-arena{order:2}
+    #cricketGame #hitBtn{order:3}
+    #cricketGame .c-dir{order:4}
+    #cricketGame .ask{order:5}
+    #cricketGame .shooter{order:6}
+    #cricketGame .c-history{order:7}
+    #cricketGame .c-how{order:8}
+  }
 </style>
 </head>
-<body>
+<body class="fb-penalty">
 <div id="start" role="dialog" aria-label="खेल सुरु गर्ने">
   <div class="s-stands" aria-hidden="true"></div>
   <div class="s-circle" aria-hidden="true"></div>
@@ -989,30 +1096,41 @@
       </div>
     </div>
     <div id="gameStep" hidden>
-      <p class="step-q" id="gameQ">२. कुन खेल्ने?</p>
+      <p class="step-q" id="gameQ">२. Penalty, Full Football कि Cricket? कुन खेल्ने?</p>
       <div class="s-mode-btns">
-        <button id="playBtn" type="button">⚽ फुटबल खेल्ने</button>
+        <button id="playBtn" class="game-choice" type="button" aria-label="Penalty खेल खेल्ने">
+          <span class="gc-ic" aria-hidden="true">🥅</span>
+          <span class="gc-t">Penalty</span>
+          <span class="gc-s">गोल हान्ने खेल</span>
+        </button>
+        <button id="fullStartBtn" class="game-choice" type="button" aria-label="Full Football, 3D 1v1 फुटबल खेल्ने">
+          <span class="gc-ic" aria-hidden="true">⚽</span>
+          <span class="gc-t">Full Football</span>
+          <span class="gc-s">3D मा भुनु vs दाजु</span>
+        </button>
         <button id="cricketStartBtn" type="button">🏏 क्रिकेट खेल्ने</button>
       </div>
       <button id="backChar" type="button">← खेलाडी बदल्ने</button>
     </div>
-    <div class="s-rotate"><span>📱 फोन तेर्सो (landscape) घुमाऊ है — दुवै खेल ठूलो भएर खेलिन्छ!</span></div>
+    <div class="s-rotate"><span>🥅 Penalty र 🏏 Cricket ठाडो (portrait) मै खेलिन्छ — ⚽ Full Football चाहिँ तेर्सो (landscape) मा!</span></div>
   </div>
 </div>
 <div class="wrap">
   <h1>बिबिसा अधिकारीको<br>फुटबल र क्रिकेट खेल</h1>
-  <p class="sub" id="modeSub">गोल हान्ने खेल — कता हान्ने, छान है!</p>
+  <p class="sub" id="modeSub">Penalty खेल — कता हान्ने, छान है!</p>
 
   <div class="modebar" role="group" aria-label="खेल छान्ने">
-    <button class="mode-btn sel" id="modeFootball" type="button" aria-pressed="true">⚽ फुटबल<small>गोल हान्ने खेल</small></button>
+    <button class="mode-btn sel" id="modePenalty" type="button" aria-pressed="true">🥅 Penalty<small>गोल हान्ने खेल</small></button>
+    <button class="mode-btn" id="modeFull" type="button" aria-pressed="false">⚽ Full Football<small>3D भुनु vs दाजु</small></button>
     <button class="mode-btn" id="modeCricket" type="button" aria-pressed="false">🏏 क्रिकेट<small>ब्याटले हान्ने खेल</small></button>
   </div>
   <div class="mode-tools">
     <button id="charBtn" type="button">👤 खेलाडी: भुनु</button>
-    <button id="landscapeBtn" type="button">📱 तेर्सो (Landscape) मा खेल्ने</button>
+    <button id="landscapeBtn" type="button">⚽ Full Football तेर्सो (Landscape) मा खेल्ने</button>
     <button id="soundBtn" type="button">आवाज: खुला</button>
   </div>
-  <p id="rotateHint"><span class="ph">📱</span> फोन तेर्सो घुमाऊ है!<br>फुटबल र क्रिकेट दुवै landscape मा ठूलो भएर खेलिन्छ।</p>
+  <p id="portraitHint"><span class="ph">📱</span> Penalty र Cricket ठाडो (portrait) मा खेलिन्छ — फोन ठाडो घुमाऊ है!<br>तेर्सो (landscape) चाहिँ Full Football मात्र हो।</p>
+  <p id="rotateHint"><span class="ph">📱</span> फोन तेर्सो घुमाऊ है!<br>Full Football तेर्सो (landscape) मा खेलिन्छ। Penalty र Cricket ठाडो (portrait) मै खेलिन्छ!</p>
 
   <div class="players">
     <div class="player" data-wow="वाउ बिशु!" role="button" tabindex="0" aria-label="वाउ बिशु भन्ने आवाज सुन्ने">
@@ -1523,8 +1641,8 @@
       राम्ररी लागे चौका (४) र छक्का (६) हुन्छ! १२ बलमा २० रन बनाऊ।</p>
   </section>
 
-  <section class="duel fb-only" aria-label="भुनु र दाजुको 1v1 फुटबल खेल">
-    <h2>भुनु vs दाजु — 3D 1v1 खेल!</h2>
+  <section class="duel fb-only" id="fullGame" aria-label="भुनु र दाजुको Full Football 3D 1v1 फुटबल खेल">
+    <h2>⚽ Full Football — भुनु vs दाजु 3D 1v1!</h2>
     <p class="how">भुनुलाई चलाएर बल dribble गर्दै अगाडिको गोलमा हान है।<br>
       दाजुले बल खोस्न आउँछ — दाजुसँग बल भए 🦵 थिचेर खोस!<br>
       अगाडि ड्याडी विकास, पछाडि स्यान ड्याडी महेन्द्र गोलकिपर छन्।</p>
@@ -1682,7 +1800,9 @@
 
   /* --- sound (WebAudio, starts on first tap) --- */
   var AC=null;
-  function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+  function ac(){ if(window.__audioOff)return null;
+    if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+      if(AC){ (window.__gACs=window.__gACs||[]).push(AC); } }
     if(AC&&AC.state==='suspended')AC.resume(); return AC; }
   function tone(freq,dur,type,delay,vol){
     if(!sound)return; var ctx=ac(); if(!ctx)return;
@@ -1765,7 +1885,7 @@
   /* भुनुको मात्र असली आवाज: ५ clip पालैपालो — start, goal, save, trophy र tap मा */
   var babyIdx=0, BABY=['bibisaOnly1','bibisaOnly2','bibisaOnly3','bibisaOnly4','bibisaOnly5'];
   function playBabyVoice(){
-    if(!sound)return;
+    if(!sound||window.__audioOff)return;
     stopVoice();
     playClip(BABY[babyIdx%BABY.length]); babyIdx++;
   }
@@ -1776,11 +1896,11 @@
   document.getElementById('soundBtn').addEventListener('click',function(){
     sound=!sound; this.textContent=sound?'आवाज: खुला':'आवाज: बन्द';
     if(sound){ tone(784,0.18,'triangle',0,0.18); }
-    else stopVoice();
+    else { stopVoice(); if(window.stopAllGameAudio)window.stopAllGameAudio(false); }
   });
 
   /* choose who kicks: Bibisa or Bishu */
-  var whoBtns=[].slice.call(document.querySelectorAll('.who'));
+  var whoBtns=[].slice.call(document.querySelectorAll('.who[data-who]'));
   whoBtns.forEach(function(b){
     b.addEventListener('click',function(){
       if(busy)return;
@@ -2048,10 +2168,12 @@ var DIFF={
 var diff=DIFF.easy;
 
 /* ---------- audio: synth + भुनुको मात्र असली आवाज ---------- */
-var AC=null,crowdGain=null,babyIdx=0,lastBaby=0;
+var AC=null,crowdGain=null,crowdSrc=null,babyIdx=0,lastBaby=0;
 var myName='भुनु',oppName='दाजु',myFull='भुनु बिबिसा',oppFull='दाजु बिशु',charSwapped=false;
 function soundOn(){ var b=document.getElementById('soundBtn'); return !b||b.textContent.indexOf('खुला')>=0; }
-function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+function ac(){ if(window.__audioOff)return null;
+  if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+    if(AC){ (window.__gACs=window.__gACs||[]).push(AC); } }
   if(AC&&AC.state==='suspended')AC.resume(); return AC; }
 function tone(f,dur,type,delay,vol,slideTo){ if(!soundOn())return; var c=ac(); if(!c)return;
   var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(delay||0);
@@ -2084,8 +2206,10 @@ function startCrowd(){ if(crowdGain||!soundOn())return; var c=ac(); if(!c)return
   var s=c.createBufferSource(); s.buffer=buf; s.loop=true;
   var f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=650;
   crowdGain=c.createGain(); crowdGain.gain.value=0.035;
-  s.connect(f); f.connect(crowdGain); crowdGain.connect(c.destination); s.start(); }
-function playBaby(force){ if(!soundOn())return;
+  s.connect(f); f.connect(crowdGain); crowdGain.connect(c.destination); crowdSrc=s; s.start(); }
+window.stopCrowdSound=function(){ if(crowdSrc){ try{crowdSrc.stop();}catch(e){} crowdSrc=null; }
+  if(crowdGain){ try{crowdGain.disconnect();}catch(e){} crowdGain=null; } };
+function playBaby(force){ if(!soundOn()||window.__audioOff)return;
   var now=performance.now(); if(!force&&now-lastBaby<2600)return; lastBaby=now;
   ['bibisaOnly1','bibisaOnly2','bibisaOnly3','bibisaOnly4','bibisaOnly5'].forEach(function(id){
     var a=document.getElementById(id); if(a){a.pause(); a.currentTime=0;} });
@@ -2547,6 +2671,7 @@ function resetMatch(){
   whistle(1);
 }
 function enterFS(){
+  if(mode==='playing'||mode==='kickoff')startCrowd();
   wrap.classList.add('fs');
   document.body.style.overflow='hidden';
   try{ var pr=wrap.requestFullscreen&&wrap.requestFullscreen();
@@ -2557,6 +2682,7 @@ function enterFS(){
   setTimeout(resize,60); setTimeout(resize,350);
 }
 function exitFS(){
+  if(window.stopAllGameAudio)window.stopAllGameAudio(true);
   wrap.classList.remove('fs');
   document.body.style.overflow='';
   try{ if(document.fullscreenElement)document.exitFullscreen(); }catch(e){}
@@ -2784,9 +2910,9 @@ function toggleCam(){
 function togglePause(){
   if(mode==='playing'||mode==='kickoff'){
     els.pauseScore.textContent=myName+' '+scoreB+' — '+scoreD+' '+oppName+' • '+fmtTime(timer);
-    els.pauseOv.classList.remove('hide'); mode='paused'; whistle(1);
+    els.pauseOv.classList.remove('hide'); mode='paused'; whistle(1); if(window.stopCrowdSound)window.stopCrowdSound();
   }else if(mode==='paused'){
-    els.pauseOv.classList.add('hide'); mode='playing'; whistle(1);
+    els.pauseOv.classList.add('hide'); mode='playing'; startCrowd(); whistle(1);
   }
 }
 /* joystick */
@@ -2832,6 +2958,8 @@ document.getElementById('menuPlay').addEventListener('click',startPlay);
 document.getElementById('duelStart').addEventListener('click',startPlay);
 document.getElementById('fsOpenBtn').addEventListener('click',function(){ ac(); enterFS(); });
 document.getElementById('exitBtn').addEventListener('click',exitFS);
+document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement&&wrap.classList.contains('fs'))exitFS(); });
 document.getElementById('guideBtn').addEventListener('click',function(){
   var g=document.getElementById('guide'); g.hidden=!g.hidden; });
 document.getElementById('resumeBtn').addEventListener('click',togglePause);
@@ -3202,7 +3330,7 @@ requestAnimationFrame(loop);
 'use strict';
 /* ===== फुटबल / क्रिकेट mode + क्रिकेट खेल ===== */
 var $=function(id){return document.getElementById(id);};
-var mode='football';
+var mode='penalty'; /* penalty | full | cricket */
 var ROLES={
   football:['दाइ • जर्सी नं 7','ड्याडी • गोलकिपर','स्यान ड्याडी • गोलकिपर','गोल हान्ने • जर्सी नं 10'],
   cricket:['दाइ • बल फाल्ने','ड्याडी • विकेटकिपर','स्यान ड्याडी • फिल्डर','ब्याट हान्ने • जर्सी नं 10']
@@ -3210,7 +3338,7 @@ var ROLES={
 function soundOn(){ var b=$('soundBtn'); return !b||b.textContent.indexOf('खुला')>=0; }
 var babyIdx=0, BABY=['bibisaOnly1','bibisaOnly2','bibisaOnly3','bibisaOnly4','bibisaOnly5'];
 function playBaby(){
-  if(!soundOn())return;
+  if(!soundOn()||window.__audioOff)return;
   BABY.forEach(function(id){ var a=$(id); if(a){a.pause(); a.currentTime=0;} });
   var a=$(BABY[babyIdx%BABY.length]); babyIdx++;
   if(a){ try{ var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
@@ -3244,7 +3372,9 @@ function starRain(n){
 }
 /* cricket sounds */
 var AC=null;
-function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+function ac(){ if(window.__audioOff)return null;
+  if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+    if(AC){ (window.__gACs=window.__gACs||[]).push(AC); } }
   if(AC&&AC.state==='suspended')AC.resume(); return AC; }
 function tone(f,dur,type,delay,vol,slideTo){
   if(!soundOn())return; var c=ac(); if(!c)return;
@@ -3277,9 +3407,9 @@ function outSnd(){ tone(392,0.25,'triangle',0,0.18); tone(330,0.25,'triangle',0.
   tone(262,0.42,'triangle',0.36,0.18); }
 
 /* ---------- cricket state ---------- */
-var TARGET=20, MAXBALLS=12, MAXWKTS=3, IDEAL=0.85;
+var TARGET=20, MAXBALLS=12, MAXWKTS=3, IDEAL=0.87;
 var batter='bibisa', dir='c';
-var runs=0, wkts=0, balls=0, phase='idle'; /* idle | bowling | flight | over */
+var runs=0, wkts=0, balls=0, phase='idle'; /* idle | windup | bowling | flight | over */
 var ballT=0, bowlStart=0, bowlDur=1400, line=0, raf=0, bounced=false, lastSwing=0, windupTimer=0;
 var WHO={
   bibisa:{name:'बिबिसा',short:'भुनु',img:'data:image/jpeg;base64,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'},
@@ -3305,7 +3435,7 @@ function addHistory(label,cls){
 function stopBall(){
   if(raf)cancelAnimationFrame(raf); raf=0;
   clearTimeout(windupTimer);
-  if(phase==='bowling'||phase==='flight'){
+  if(phase==='windup'||phase==='bowling'||phase==='flight'){
     phase='idle'; hitBtn.classList.remove('live');
     hitBtn.textContent=balls?'▶ अर्को बल फाल!':'▶ बल फाल्न लगाऊ!';
     ballHome();
@@ -3343,19 +3473,25 @@ function setBatter(who){
 function bowl(){
   if(phase!=='idle')return;
   ac();
-  phase='bowling'; bounced=false; ballT=0;
+  phase='windup'; bounced=false; ballT=0;
   line=[-1,0,0,1][Math.floor(Math.random()*4)];
-  bowlDur=Math.max(950,1450-balls*38);
+  bowlDur=Math.max(1250,1750-balls*45);
+  /* बल र हान्ने बटन दुवै देखिने गरी क्रिकेट मैदानमा ल्याउने (portrait) */
+  try{ $('cricketGame').scrollIntoView({behavior:'auto',block:'start'}); }catch(e){}
   $('cStumps').classList.remove('fallen');
   var bw=$('cBowler');
   bw.classList.remove('bowling'); void bw.offsetWidth; bw.classList.add('bowling');
-  showMsg(WHO[bowler()].short+'ले बल फाल्यो! तयार होऊ…',false,0);
-  hitBtn.textContent='🏏 हान!'; hitBtn.classList.add('live');
+  showMsg(WHO[bowler()].short+'ले बल फाल्न लाग्यो! तयार होऊ…',false,0);
+  hitBtn.textContent='तयार होऊ…'; hitBtn.classList.remove('live');
   ballHome();
   windupTimer=setTimeout(function(){
+    if(phase!=='windup')return;
+    phase='bowling';
+    showMsg('बल आयो! पहेँलो घेरामा आउँदा हान है!',false,0);
+    hitBtn.textContent='🏏 हान!'; hitBtn.classList.add('live');
     bowlStart=performance.now();
     raf=requestAnimationFrame(tick);
-  },400);
+  },480);
 }
 function ballPos(t){
   var endX=50+line*6;
@@ -3374,7 +3510,7 @@ function tick(now){
 }
 function flyBall(toX,toY,toW,dur,done){
   phase='flight';
-  hitBtn.classList.remove('live');
+  hitBtn.classList.remove('live'); hitBtn.textContent='🏏 …';
   var fromX=parseFloat(ball.style.left)||50, fromY=parseFloat(ball.style.top)||80,
       fromW=parseFloat(ball.style.width)||6, start=performance.now();
   function step(now){
@@ -3410,17 +3546,17 @@ function endGame(){
   },500);
 }
 function resolveHit(scored,caught){
-  balls++;
+  balls++; updateScore();
   var b=WHO[batter];
   if(caught){
-    wkts++; addHistory('W','wkt');
+    wkts++; updateScore(); addHistory('W','wkt');
     showMsg('आउट! स्यान ड्याडीले समात्यो!',true);
     outSnd();
     $('cFielder').classList.remove('diving'); void $('cFielder').offsetWidth;
     $('cFielder').classList.add('diving','dance');
     setTimeout(playBaby,650);
   }else{
-    runs+=scored;
+    runs+=scored; updateScore();
     addHistory(String(scored),scored>=4?'big':'');
     if(scored===6){ showMsg('छक्का! '+b.short+'ले ६ रन हान्यो! 🎉'); }
     else if(scored===4){ showMsg('चौका! '+b.short+'ले ४ रन हान्यो! 🎉'); }
@@ -3440,10 +3576,10 @@ function resolveHit(scored,caught){
   },1150);
 }
 function resolveMiss(){
-  balls++;
-  hitBtn.classList.remove('live');
-  if(line===0){
-    wkts++; addHistory('W','wkt');
+  balls++; updateScore();
+  hitBtn.classList.remove('live'); hitBtn.textContent='🏏 …';
+  if(line===0&&Math.random()<0.45){
+    wkts++; updateScore(); addHistory('W','wkt');
     $('cStumps').classList.add('fallen');
     showMsg('आउट! बलले स्टम्प ढाल्यो!',true);
     outSnd(); noiseHit(0.15,1400,400,0.25,0);
@@ -3475,11 +3611,11 @@ function hit(){
   lastSwing=now;
   swing();
   noiseHit(0.12,1800,600,0.10,0);
-  if(ballT<0.53){ showMsg('छिटो भयो! बल नजिक आउँदा हान है!',false,900); return; }
+  if(ballT<0.45){ showMsg('छिटो भयो! बल नजिक आउँदा हान है!',false,900); return; }
   var d=Math.abs(ballT-IDEAL), scored;
-  if(d<=0.065)scored=6;
-  else if(d<=0.14)scored=4;
-  else if(d<=0.22)scored=2;
+  if(d<=0.09)scored=6;
+  else if(d<=0.18)scored=4;
+  else if(d<=0.27)scored=2;
   else scored=1;
   if(raf)cancelAnimationFrame(raf); raf=0;
   batCrack(scored>=4);
@@ -3503,7 +3639,7 @@ $('cAgainBtn').addEventListener('click',function(){ ac(); resetCricket(); playBa
 $('cVoiceBtn').addEventListener('click',function(){ ac(); cheerSnd(); playBaby(); starRain(12); });
 [].slice.call(document.querySelectorAll('.c-who')).forEach(function(btn){
   btn.addEventListener('click',function(){
-    if(phase==='bowling'||phase==='flight')return;
+    if(phase==='windup'||phase==='bowling'||phase==='flight')return;
     setBatter(btn.getAttribute('data-batter'));
     resetCricket(); playBaby();
   });
@@ -3542,34 +3678,50 @@ window.addEventListener('keydown',function(ev){
 
 /* ---------- mode switching ---------- */
 function setMode(m,scroll){
+  if(window.stopAllGameAudio)window.stopAllGameAudio(false);
   mode=m;
   document.body.classList.toggle('cricket',m==='cricket');
-  $('modeFootball').classList.toggle('sel',m==='football');
-  $('modeCricket').classList.toggle('sel',m==='cricket');
-  $('modeFootball').setAttribute('aria-pressed',m==='football'?'true':'false');
-  $('modeCricket').setAttribute('aria-pressed',m==='cricket'?'true':'false');
+  document.body.classList.toggle('fb-penalty',m==='penalty');
+  document.body.classList.toggle('fb-full',m==='full');
+  var btns={penalty:'modePenalty',full:'modeFull',cricket:'modeCricket'};
+  Object.keys(btns).forEach(function(k){
+    var b=$(btns[k]); if(!b)return;
+    b.classList.toggle('sel',k===m);
+    b.setAttribute('aria-pressed',k===m?'true':'false');
+  });
   $('modeSub').textContent=m==='cricket'
-    ?'क्रिकेट खेल — बल नजिक आउँदा ब्याट हान है!'
-    :'गोल हान्ने खेल — कता हान्ने, छान है!';
+    ?'क्रिकेट खेल — फोन ठाडो (portrait) मै राखेर बल नजिक आउँदा ब्याट हान है!'
+    :m==='full'
+      ?'Full Football — 3D मा भुनु vs दाजु!'
+      :'Penalty खेल — कता हान्ने, छान है!';
   var roles=document.querySelectorAll('.players .player .rl');
-  ROLES[m].forEach(function(r,i){ if(roles[i])roles[i].textContent=r; });
-  if(m==='cricket'){
-    /* 3D फुटबलको full-screen ले क्रिकेट नछोपोस् */
+  ROLES[m==='cricket'?'cricket':'football'].forEach(function(r,i){ if(roles[i])roles[i].textContent=r; });
+  if(m!=='full'){
+    /* Penalty / क्रिकेटमा 3D full-screen ले नछोपोस् */
     var dw=$('duelWrap');
     if(dw)dw.classList.remove('fs');
     document.body.style.overflow='';
     try{ if(document.fullscreenElement&&document.fullscreenElement===dw)document.exitFullscreen(); }catch(e){}
-  }else{
-    stopBall();
   }
+  if(m!=='cricket')stopBall();
   if(scroll){
-    var target=$(m==='cricket'?'cricketGame':'footballStage');
+    var target=$(m==='cricket'?'cricketGame':m==='full'?'fullGame':'footballStage');
     setTimeout(function(){ if(target)target.scrollIntoView({behavior:'auto',block:'start'}); },60);
   }
 }
-$('modeFootball').addEventListener('click',function(){ ac(); setMode('football',true); playBaby(); });
+function openFullGame(){
+  setMode('full',false);
+  var b=$('fsOpenBtn'); if(b)b.click(); /* 3D full-screen मेनु खोल्ने */
+}
+$('modePenalty').addEventListener('click',function(){ ac(); setMode('penalty',true); playBaby(); });
+$('modeFull').addEventListener('click',function(){ ac(); openFullGame(); playBaby(); starRain(14); });
 $('modeCricket').addEventListener('click',function(){ ac(); setMode('cricket',true); playBaby(); starRain(14); });
-$('playBtn').addEventListener('click',function(){ setMode('football',false); });
+$('playBtn').addEventListener('click',function(){ setMode('penalty',true); });
+$('fullStartBtn').addEventListener('click',function(){
+  $('start').className='hide';
+  ac(); openFullGame();
+  playBaby(); confetti(); starRain(24);
+});
 $('cricketStartBtn').addEventListener('click',function(){
   $('start').className='hide';
   ac(); setMode('cricket',true);
@@ -3578,7 +3730,7 @@ $('cricketStartBtn').addEventListener('click',function(){
 /* तेर्सो (landscape): full screen + फोन घुमाउने प्रयास, नमिले सूचना देखिन्छ */
 $('landscapeBtn').addEventListener('click',function(){
   ac(); playBaby();
-  var target=$(mode==='cricket'?'cricketGame':'footballStage');
+  var target=$(mode==='cricket'?'cricketGame':mode==='full'?'fullGame':'footballStage');
   if(target)target.scrollIntoView({behavior:'auto',block:'start'});
   try{
     var el=document.documentElement;
@@ -3611,7 +3763,7 @@ function applyCharacter(who,quiet){
     btn.setAttribute('aria-pressed',on?'true':'false');
   });
   $('charBtn').textContent='👤 खेलाडी: '+(who==='bishu'?'दाजु':'भुनु');
-  $('gameQ').textContent='२. '+(who==='bishu'?'दाजु':'भुनु')+', कुन खेल्ने?';
+  $('gameQ').textContent='२. '+(who==='bishu'?'दाजु':'भुनु')+', Penalty, Full Football कि Cricket?';
   /* पेनाल्टीमा त्यही खेलाडीले हान्ने */
   var whoBtn=document.querySelector('.who[data-who="'+who+'"]:not(.c-who)');
   if(whoBtn&&!whoBtn.classList.contains('sel'))whoBtn.click();
@@ -3642,7 +3794,7 @@ $('charBtn').addEventListener('click',function(){
   $('charStep').hidden=false;
   $('start').className='';
   window.scrollTo(0,0);
-  playBaby();
+  if(window.stopAllGameAudio)window.stopAllGameAudio(true);
 });
 /* फोनमा खेल छान्नेबित्तिकै landscape fullscreen प्रयास */
 function tryLandscapeFS(){
@@ -3659,6 +3811,27 @@ function tryLandscapeFS(){
     }
   }catch(e){}
 }
+/* ===== गेम बन्द/exit/hide हुँदा सबै आवाज बन्द =====
+   keepOff=true: अर्को tap नआएसम्म delayed आवाज पनि नबजोस् */
+window.stopAllGameAudio=function(keepOff){
+  if(keepOff)window.__audioOff=true;
+  if(window.stopCrowdSound)window.stopCrowdSound();
+  [].slice.call(document.querySelectorAll('audio')).forEach(function(a){
+    try{ a.pause(); a.currentTime=0; }catch(e){}
+  });
+  (window.__gACs||[]).forEach(function(c){
+    try{ if(c.state==='running')c.suspend(); }catch(e){}
+  });
+};
+/* नयाँ tap/key बाट मात्र आवाज फेरि खुल्ने */
+['pointerdown','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(){ window.__audioOff=false; },true);
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)window.stopAllGameAudio(true);
+});
+window.addEventListener('pagehide',function(){ window.stopAllGameAudio(true); });
+window.addEventListener('freeze',function(){ window.stopAllGameAudio(true); });
 setBatter('bibisa');
 resetCricket();
 })();
